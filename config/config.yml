@@ -1,0 +1,54 @@
+main:
+  server_sip: 9430002000001
+  server_ip: 30.94.120.5
+  server_port: 5060
+
+  local_sip: 9430372000001
+  local_ip_in: 172.16.42.1
+  local_ip_out: 20.194.137.41
+  local_port: 5060
+
+  sip_realm: 943037
+  password: 12345678
+  #注册协议 tcp注册为1 udp 注册为0
+  register_protocal: 1
+  # 模拟摄像机数量
+  camera_count: 16
+
+  camera_ip_01: 172.16.41.201
+  camera_ip_02: 172.16.41.202
+  camera_ip_03: 172.16.41.1
+  camera_ip_04: 172.16.41.3
+  camera_ip_05: 172.16.41.21
+  camera_ip_06: 172.16.41.23
+  camera_ip_07: 172.16.41.41
+  camera_ip_08: 172.16.41.43
+  camera_ip_09: 172.16.41.61
+  camera_ip_10: 172.16.41.63
+  camera_ip_11: 172.16.41.81
+  camera_ip_12: 172.16.41.83
+  camera_ip_13: 172.16.41.101
+  camera_ip_14: 172.16.41.103
+  camera_ip_15: 172.16.41.211
+  camera_ip_16: 172.16.41.212
+
+  camera_sip_01: 9430371320201
+  camera_sip_02: 9430371320202
+  camera_sip_03: 9430371320001
+  camera_sip_04: 9430371320003
+  camera_sip_05: 9430371320021
+  camera_sip_06: 9430371320023
+  camera_sip_07: 9430371320041
+  camera_sip_08: 9430371320043
+  camera_sip_09: 9430371320061
+  camera_sip_10: 9430371320063
+  camera_sip_11: 9430371320081
+  camera_sip_12: 9430371320083
+  camera_sip_13: 9430371320101
+  camera_sip_14: 9430371320103
+  camera_sip_15: 9430371320211
+  camera_sip_16: 9430371320212
+
+file:
+  type: h264
+  h264: ./bigbuckbunnynoB_480x272.h264
