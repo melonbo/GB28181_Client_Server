@@ -1,9 +1,8 @@
 // GB28181 精简版控制台入口
 // 功能：(1) 接收下游摄像机 REGISTER；(2) 本级作为下级向上级域注册并保持在线。
-// 已移除：Qt 界面、YAML/config.yml、DBManager、媒体（RTP/ffmpeg）链路。
 // 配置全部硬编码于 configParamaters()。
 
-#include "GB28181Server/GB28181Server.h"
+#include "SipMessageProcessor.h"
 #include "config.h"
 #include "util.h"
 #include "EventHandle/AppEventHandle.h"
@@ -13,7 +12,7 @@
 #include <string>
 #include <unistd.h>
 
-// ===== 全局定义（GB28181Server 通过 extern 引用）=====
+// ===== 全局定义（SipMessageProcessor 通过 extern 引用）=====
 Config conf;
 
 // RTP 收流起始端口（仅信令模式下供 SendInvitePlay 组包使用）
@@ -106,15 +105,15 @@ int main(int argc, char *argv[])
     strncpy(parent_sip, conf.server_sip.c_str(), sizeof(parent_sip) - 1);
     strncpy(parent_ip,  conf.server_ip.c_str(),  sizeof(parent_ip)  - 1);
 
-    GB28181Server server;
+    SipMessageProcessor processor;
     AppEventHandle handle;
 
-    server.setEventHandle(&handle);
-    server.setGBServerInfo(conf.local_sip.c_str(), conf.password.c_str(), conf.sip_realm.c_str());
-    server.setParentServerInfo(parent_sip, parent_ip, conf.server_port);
-    server.setLocalIp(conf.local_ip_out.c_str(), conf.local_port);
+    processor.setEventHandle(&handle);
+    processor.setLocalDomainInfo(conf.local_sip.c_str(), conf.password.c_str(), conf.sip_realm.c_str());
+    processor.setParentServerInfo(parent_sip, parent_ip, conf.server_port);
+    processor.setLocalIp(conf.local_ip_out.c_str(), conf.local_port);
 
-    server.start();
+    processor.start();
 
     printf("GB28181 server started, running...\n");
 
@@ -124,6 +123,6 @@ int main(int argc, char *argv[])
         sleep(1);
     }
 
-    server.stop();
+    processor.stop();
     return 0;
 }

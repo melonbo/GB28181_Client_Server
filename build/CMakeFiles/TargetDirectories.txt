@@ -1,3 +1,0 @@
-/mnt/f/share/gb28181/bjcp/GB28181_Client_Server/build/CMakeFiles/GB28181.dir
-/mnt/f/share/gb28181/bjcp/GB28181_Client_Server/build/CMakeFiles/edit_cache.dir
-/mnt/f/share/gb28181/bjcp/GB28181_Client_Server/build/CMakeFiles/rebuild_cache.dir
